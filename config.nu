@@ -20,7 +20,10 @@ $env.config.show_banner = false
 mkdir ($nu.data-dir | path join "vendor/autoload")
 starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
 
-
-
 # ${UserConfigDir}/nushell/config.nu
 source $"($nu.cache-dir)/carapace.nu"
+
+$env.config.table.mode = "none" # 罫線なし（他に "compact", "light", "basic" など）
+$env.config.table.padding = { left: 0, right: 1 }
+$env.config.table.header_on_separator = false
+$env.config.table.index_mode = "never" # 左端のインデックス番号を消す
